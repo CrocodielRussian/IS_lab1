@@ -28,6 +28,7 @@ jobs:
           path: |
             target/surefire-reports/
             target/spotbugsXml.xml
+            target/reports/
   dependency-scan:
     runs-on: ubuntu-latest
     timeout-minutes: 40
