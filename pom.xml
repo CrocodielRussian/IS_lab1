@@ -122,6 +122,7 @@
                 <configuration>
                     <effort>Max</effort>
                     <threshold>Low</threshold>
+                    <htmlOutput>true</htmlOutput>
                     <xmlOutput>true</xmlOutput>
                     <includeFilterFile>config/spotbugs-security.xml</includeFilterFile>
                     <plugins>

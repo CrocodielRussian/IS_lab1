@@ -65,6 +65,15 @@ class Lab1ApplicationTests {
     }
 
     @Test
+    void swaggerResourcesAreAvailableWithoutAuthentication() throws Exception {
+        for (String path : new String[]{"/swagger-ui/index.html", "/swagger-ui/swagger-ui-bundle.js",
+                "/swagger-ui/swagger-ui-standalone-preset.js", "/swagger-ui/swagger-ui.css",
+                "/swagger-ui/swagger-initializer.js", "/v3/api-docs", "/v3/api-docs/swagger-config"}) {
+            mvc.perform(get(path)).andExpect(status().isOk());
+        }
+    }
+
+    @Test
     void registrationCreatesUserWithBcryptAndUsableToken() throws Exception {
         String password = "я".repeat(36);
         String body = mapper.writeValueAsString(java.util.Map.of("username", "new-user", "password", password));
